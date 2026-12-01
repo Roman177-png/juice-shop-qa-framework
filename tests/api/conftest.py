@@ -3,12 +3,22 @@ from collections.abc import Generator
 import pytest
 from playwright.sync_api import APIRequestContext, Playwright
 
+from src.api.basket_service import BasketService
 from src.api.client import ApiClient
+from src.api.orders_service import OrdersService
 from src.api.products_service import ProductsService
+from src.api.reviews_service import ReviewsService
 from src.api.users_service import UsersService
 from src.data.user_factory import build_registration_request
 from src.models.common import Envelope
-from src.models.user import SecurityQuestion, UserRegistrationRequest
+from src.models.product import Product
+from src.models.user import (
+    Authentication,
+    LoginRequest,
+    LoginResponse,
+    SecurityQuestion,
+    UserRegistrationRequest,
+)
 
 
 @pytest.fixture
@@ -52,3 +62,35 @@ def registered_user(
     response = users_service.register(registration_request)
     assert response.status == 201
     return registration_request
+
+
+@pytest.fixture
+def basket_service(api_client: ApiClient) -> BasketService:
+    return BasketService(api_client)
+
+
+@pytest.fixture
+def reviews_service(api_client: ApiClient) -> ReviewsService:
+    return ReviewsService(api_client)
+
+
+@pytest.fixture
+def orders_service(api_client: ApiClient) -> OrdersService:
+    return OrdersService(api_client)
+
+
+@pytest.fixture
+def sample_product_id(products_service: ProductsService) -> int:
+    envelope = Envelope[list[Product]].model_validate(products_service.list_products().json())
+    return envelope.data[0].id
+
+
+@pytest.fixture
+def authenticated_customer(
+    users_service: UsersService, registered_user: UserRegistrationRequest
+) -> Authentication:
+    response = users_service.login(
+        LoginRequest(email=registered_user.email, password=registered_user.password)
+    )
+    assert response.status == 200
+    return LoginResponse.model_validate(response.json()).authentication
