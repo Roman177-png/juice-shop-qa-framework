@@ -1,6 +1,10 @@
 from playwright.sync_api import APIRequestContext, APIResponse
 
 
+def bearer_header(token: str | None) -> dict[str, str] | None:
+    return {"Authorization": f"Bearer {token}"} if token else None
+
+
 class ApiClient:
     def __init__(self, request_context: APIRequestContext) -> None:
         self._context = request_context

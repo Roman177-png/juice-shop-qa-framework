@@ -1,6 +1,6 @@
 from playwright.sync_api import APIResponse
 
-from src.api.client import ApiClient
+from src.api.client import ApiClient, bearer_header
 
 
 class ProductsService:
@@ -17,5 +17,4 @@ class ProductsService:
 
     def create_product(self, payload: dict[str, object], *, token: str | None = None) -> APIResponse:
         """Create a product, optionally authenticated with a bearer token."""
-        headers = {"Authorization": f"Bearer {token}"} if token else None
-        return self._client.post("/api/Products", json=payload, headers=headers)
+        return self._client.post("/api/Products", data=payload, headers=bearer_header(token))

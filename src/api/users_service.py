@@ -14,8 +14,8 @@ class UsersService:
 
     def register(self, payload: UserRegistrationRequest) -> APIResponse:
         """Register a new user account."""
-        return self._client.post("/api/Users", json=payload.model_dump(mode="json", by_alias=True))
+        return self._client.post("/api/Users", data=payload.model_dump(mode="json", by_alias=True))
 
     def login(self, payload: LoginRequest) -> APIResponse:
         """Authenticate a user and obtain a JWT."""
-        return self._client.post("/rest/user/login", json=payload.model_dump(mode="json"))
+        return self._client.post("/rest/user/login", data=payload.model_dump(mode="json"))
