@@ -10,3 +10,7 @@ class BasketPage(BasePage):
         """Return the rendered basket total price text."""
         # No accessible name is exposed for the total; #price is the app's own stable hook.
         return self.page.locator("#price").inner_text()
+
+    def proceed_to_checkout(self) -> None:
+        """Proceed from the basket to the address selection step."""
+        self.page.get_by_role("button", name="Checkout", exact=True).click()
