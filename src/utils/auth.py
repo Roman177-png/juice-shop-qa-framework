@@ -6,18 +6,23 @@ from src.api.client import ApiClient
 from src.api.users_service import UsersService
 from src.data.user_factory import build_registration_request
 from src.models.common import Envelope
-from src.models.user import LoginResponse, SecurityQuestion
+from src.models.user import Authentication, LoginResponse, SecurityQuestion
 
 
-def obtain_token(playwright: Playwright, base_url: str, email: str, password: str) -> str:
-    """Log in via the API and return the JWT for the given credentials."""
+def log_in(playwright: Playwright, base_url: str, email: str, password: str) -> Authentication:
+    """Log in via the API and return the full authentication payload."""
     context = playwright.request.new_context(base_url=base_url)
     try:
         response = context.post("/rest/user/login", data={"email": email, "password": password})
         login_response = LoginResponse.model_validate(response.json())
     finally:
         context.dispose()
-    return login_response.authentication.token
+    return login_response.authentication
+
+
+def obtain_token(playwright: Playwright, base_url: str, email: str, password: str) -> str:
+    """Log in via the API and return the JWT for the given credentials."""
+    return log_in(playwright, base_url, email, password).token
 
 
 def register_customer(playwright: Playwright, base_url: str) -> tuple[str, str]:
