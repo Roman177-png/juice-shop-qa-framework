@@ -11,7 +11,9 @@ class ReviewsService:
         """List reviews for a product."""
         return self._client.get(f"/rest/products/{product_id}/reviews")
 
-    def create_review(self, product_id: int, message: str, *, token: str | None = None) -> APIResponse:
+    def create_review(
+        self, product_id: int, message: str, *, token: str | None = None
+    ) -> APIResponse:
         """Create a review for a product."""
         return self._client.put(
             f"/rest/products/{product_id}/reviews",

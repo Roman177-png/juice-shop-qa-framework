@@ -15,6 +15,8 @@ class ProductsService:
         """Fetch a single product by its id."""
         return self._client.get(f"/api/Products/{product_id}")
 
-    def create_product(self, payload: dict[str, object], *, token: str | None = None) -> APIResponse:
+    def create_product(
+        self, payload: dict[str, object], *, token: str | None = None
+    ) -> APIResponse:
         """Create a product, optionally authenticated with a bearer token."""
         return self._client.post("/api/Products", data=payload, headers=bearer_header(token))

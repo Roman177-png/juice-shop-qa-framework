@@ -22,7 +22,9 @@ from src.models.user import (
 
 
 @pytest.fixture
-def request_context(playwright: Playwright, base_url: str) -> Generator[APIRequestContext, None, None]:
+def request_context(
+    playwright: Playwright, base_url: str
+) -> Generator[APIRequestContext, None, None]:
     context = playwright.request.new_context(base_url=base_url)
     yield context
     context.dispose()

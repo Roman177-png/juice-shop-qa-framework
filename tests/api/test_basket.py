@@ -40,9 +40,7 @@ def test_customer_can_remove_item_from_basket(
     )
     basket_item_id = add_response.json()["data"]["id"]
 
-    delete_response = basket_service.delete_item(
-        basket_item_id, token=authenticated_customer.token
-    )
+    delete_response = basket_service.delete_item(basket_item_id, token=authenticated_customer.token)
 
     assert delete_response.status == 200
 

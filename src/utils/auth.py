@@ -31,9 +31,11 @@ def register_customer(playwright: Playwright, base_url: str) -> tuple[str, str]:
     try:
         client = ApiClient(context)
         users_service = UsersService(client)
-        questions = Envelope[list[SecurityQuestion]].model_validate(
-            users_service.get_security_questions().json()
-        ).data
+        questions = (
+            Envelope[list[SecurityQuestion]]
+            .model_validate(users_service.get_security_questions().json())
+            .data
+        )
         registration = build_registration_request(questions[0])
         response = users_service.register(registration)
         assert response.status == 201, response.text()

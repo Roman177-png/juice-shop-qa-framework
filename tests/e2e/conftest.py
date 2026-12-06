@@ -24,9 +24,11 @@ def checkout_ready_page(
     api_context = playwright.request.new_context(base_url=base_url)
     try:
         client = ApiClient(api_context)
-        product = Envelope[list[Product]].model_validate(
-            ProductsService(client).list_products().json()
-        ).data[0]
+        product = (
+            Envelope[list[Product]]
+            .model_validate(ProductsService(client).list_products().json())
+            .data[0]
+        )
         basket_response = BasketService(client).add_item(
             authentication.bid, product.id, build_basket_quantity(), token=authentication.token
         )

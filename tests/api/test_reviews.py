@@ -6,7 +6,9 @@ from src.models.user import Authentication
 
 
 @pytest.mark.api
-def test_get_reviews_returns_a_list(reviews_service: ReviewsService, sample_product_id: int) -> None:
+def test_get_reviews_returns_a_list(
+    reviews_service: ReviewsService, sample_product_id: int
+) -> None:
     response = reviews_service.list_reviews(sample_product_id)
 
     assert response.status == 200
@@ -33,8 +35,6 @@ def test_customer_can_create_a_review(
 def test_create_review_without_authentication_returns_401(
     reviews_service: ReviewsService, sample_product_id: int
 ) -> None:
-    response = reviews_service.create_review(
-        sample_product_id, build_review_message(), token=None
-    )
+    response = reviews_service.create_review(sample_product_id, build_review_message(), token=None)
 
     assert response.status == 401
